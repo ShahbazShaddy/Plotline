@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../ui/button';
-import { Play } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import ChatDemo from '../features/ChatDemo';
+import ContactDialog from '../features/ContactDialog';
 
 export default function HeroSection() {
+  const [contactDialogOpen, setContactDialogOpen] = useState(false);
   return (
     <section className="section-padding min-h-screen flex items-center justify-center relative">
       <div className="absolute inset-0 bg-gradient-to-b from-secondary/20 via-background to-background -z-10"></div>
@@ -28,9 +31,13 @@ export default function HeroSection() {
                 Start Writing Free
               </Button>
             </Link>
-            <Button variant="ghost" className="btn-secondary text-lg group">
-              <Play className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-              See How It Works
+            <Button 
+              variant="ghost" 
+              className="btn-secondary text-lg group"
+              onClick={() => setContactDialogOpen(true)}
+            >
+              <Mail className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+              Contact Us
             </Button>
           </div>
 
@@ -40,6 +47,8 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+
+      <ContactDialog open={contactDialogOpen} onOpenChange={setContactDialogOpen} />
     </section>
   );
 }
